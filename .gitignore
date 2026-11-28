@@ -1,0 +1,13 @@
+# Directories
+logs
+venv
+__pycache__
+.ruff_cache
+
+# File extensions
+.db
+.log
+.sh
+
+# Specific files
+config.json
