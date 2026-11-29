@@ -14,8 +14,21 @@ to invite the bot with only the necessary permissions enabled.
 
 ## Commands
 
-WIP
+So far, only one command exists. This document will be updated whenever more
+commands are added.
+
+| Command   | Description                                                                            |
+|-----------|----------------------------------------------------------------------------------------|
+| `/create` | Creates a temporary voice channel with information provided in the configuration modal |
 
 ## Changelog
 
-WIP
+### 1.0.0-beta
+
+#### Added
+
+- This is the initial release beta version
+- `/create` makes a temporary voice channel according to the configuration set
+in the configuration modal upon command execution
+- Temporary voice channels will automatically delete themselves when no more
+stack members are connected
