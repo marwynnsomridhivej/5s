@@ -5,9 +5,10 @@ __pycache__
 .ruff_cache
 
 # File extensions
-.db
-.log
-.sh
+*.db
+*.log
+*.pyc
+*.sh
 
 # Specific files
 config.json
