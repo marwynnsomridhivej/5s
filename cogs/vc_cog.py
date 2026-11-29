@@ -128,7 +128,12 @@ class VCCog(commands.Cog):
             connected_member.id in entry.stack_ids
             for connected_member in before.channel.members
         ):
-            await before.channel.delete(reason=Canned.AUTODELETE_VOICE_CHANNEL_REASON)
+            try:
+                await before.channel.delete(
+                    reason=Canned.AUTODELETE_VOICE_CHANNEL_REASON
+                )
+            except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+                pass
 
     async def _handle_channel_delete(self, channel: discord.abc.GuildChannel) -> None:
         # Check if the channel has an ID of one in the channel monitor
