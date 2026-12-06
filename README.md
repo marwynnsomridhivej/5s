@@ -23,6 +23,15 @@ commands are added.
 
 ## Changelog
 
+### 1.0.1-beta
+
+#### Added
+
+- Ensure selected category meets one of the following requirements to prevent
+abuse:
+  - Is the only selectable category
+  - Already contains at least one voice channel
+
 ### 1.0.0-beta
 
 #### Added
