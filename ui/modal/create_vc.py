@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import discord
 
 from canned import Canned
-from util import ephemeral
+from exc import CategoryChannelSelectException
 
 if TYPE_CHECKING:
     from bot import Bot
@@ -161,6 +161,7 @@ class CreateVCModal(discord.ui.Modal):
         assert isinstance(
             self.__attached_category_channel.component, discord.ui.ChannelSelect
         )
+        assert interaction.guild
 
         # Ensure no bots are selected
         members = self.__stack_members.component.values
@@ -171,6 +172,22 @@ class CreateVCModal(discord.ui.Modal):
         # Insert yourself into stack members list if not already in it
         if not self.interacting_user in members:
             members.append(self.interacting_user)
+
+        # Assert typehint for channel type
+        category_channel = self.__attached_category_channel.component.values[0]
+        assert isinstance(category_channel, discord.CategoryChannel)
+
+        # Ensure selected category channel is one of the following
+        #   - The only selectable option
+        #   - Already has voice channels under it
+        # This check is to prevent annoying users creating the temporary
+        # voice channel under resource/info categories that are not
+        # intended for this purpose
+        if not (
+            len(interaction.guild.categories) == 1
+            or len(category_channel.voice_channels) > 0
+        ):
+            raise CategoryChannelSelectException
 
         # Set is_valid flag to true and stop listening
         self.is_valid = True
@@ -189,11 +206,13 @@ class CreateVCModal(discord.ui.Modal):
 
         # Get appropriate error message to send to the user
         msg = Canned.CREATE_VC_MODAL_ERR_GEN
-        if isinstance(error, ValueError):
+        if isinstance(error, CategoryChannelSelectException):
+            msg = Canned.CREATE_VC_MODAL_ERR_CATEGORY
+        elif isinstance(error, ValueError):
             msg = Canned.CREATE_VC_MODAL_ERR_BOT
 
         # Send error message to user
-        await interaction.response.send_message(msg, **ephemeral())
+        await interaction.followup.send(msg, ephemeral=True)
 
         # Stop listening
         self.stop()
