@@ -12,6 +12,9 @@ class Canned(StrEnum):
         "An error occurred while configuring a temporary voice channel"
     )
     CREATE_VC_MODAL_ERR_BOT = "Cannot select a bot user as a stack member"
+    CREATE_VC_MODAL_ERR_CATEGORY = (
+        "The selected category must already contain at least one voice channel"
+    )
 
     # VCCog (cogs/vc_cog.py)
     DEFAULT_CATEGORY_NAME = "5s"
