@@ -1,5 +1,22 @@
-__all__ = ("CategoryChannelSelectException",)
+__all__ = (
+    "BotException",
+    "CategoryChannelSelectException",
+    "ModalBotUserException",
+    "PrivateThreadPermissionException",
+)
 
 
-class CategoryChannelSelectException(Exception):
+class BotException(Exception):
+    pass
+
+
+class ModalBotUserException(BotException):
+    pass
+
+
+class CategoryChannelSelectException(BotException):
+    pass
+
+
+class PrivateThreadPermissionException(BotException):
     pass
