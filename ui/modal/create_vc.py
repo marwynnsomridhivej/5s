@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 import discord
 
 from canned import Canned
-from exc import CategoryChannelSelectException
+from exc import CategoryChannelSelectException, ModalBotUserException
 
 if TYPE_CHECKING:
     from bot import Bot
@@ -167,7 +167,7 @@ class CreateVCModal(discord.ui.Modal):
         members = self.__stack_members.component.values
         for member in members:
             if member.bot:
-                raise ValueError
+                raise ModalBotUserException
 
         # Insert yourself into stack members list if not already in it
         if not self.interacting_user in members:
@@ -208,7 +208,7 @@ class CreateVCModal(discord.ui.Modal):
         msg = Canned.CREATE_VC_MODAL_ERR_GEN
         if isinstance(error, CategoryChannelSelectException):
             msg = Canned.CREATE_VC_MODAL_ERR_CATEGORY
-        elif isinstance(error, ValueError):
+        elif isinstance(error, ModalBotUserException):
             msg = Canned.CREATE_VC_MODAL_ERR_BOT
 
         # Send error message to user
