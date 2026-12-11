@@ -7,6 +7,9 @@ from enum import StrEnum
 class Canned(StrEnum):
     """Canned responses. Avoid unnecessary duplication."""
 
+    # Global app command error messages
+    APP_COMMAND_CHANNEL_TYPE_ERR = "This command must be executed in a text channel"
+
     # Creating temporary voice channel modal (ui/modal/create_vc.py)
     CREATE_VC_MODAL_ERR_GEN = (
         "An error occurred while configuring a temporary voice channel"
