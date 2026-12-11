@@ -18,8 +18,8 @@ if TYPE_CHECKING:
 
 
 class VCCog(commands.Cog):
-    def __init__(self, bot) -> None:
-        self.bot: Bot = bot
+    def __init__(self, bot: Bot) -> None:
+        self.bot = bot
         self.channel_monitor: dict[int, MonitorEntry] = {}
 
     async def cog_load(self) -> None:
@@ -36,6 +36,15 @@ class VCCog(commands.Cog):
         # Initialise channel monitor and check if channels exist
         self.bot.loop.create_task(self.init_channel_monitor())
 
+    async def interaction_check(self, interaction: discord.Interaction) -> bool:
+        return isinstance(interaction.channel, discord.TextChannel)
+
+    async def cog_app_command_error(
+        self, interaction: discord.Interaction, error: app_commands.AppCommandError
+    ) -> None:
+        if isinstance(error, app_commands.CheckFailure):
+            await interaction.response.send_message(Canned.APP_COMMAND_CHANNEL_TYPE_ERR)
+
     async def _delete_associated_message(self, text_channel_id, message_id) -> None:
         # Get text channel the voice channel creation message was sent in,
         # if it exists
@@ -48,7 +57,7 @@ class VCCog(commands.Cog):
         if message is not None:
             try:
                 await message.delete()
-            except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+            except (discord.NotFound, discord.Forbidden):
                 pass
 
     async def init_channel_monitor(self) -> None:
@@ -56,7 +65,7 @@ class VCCog(commands.Cog):
         await self.bot.wait_until_ready()
 
         # Get all entries
-        entries = await self.bot.db.get_all_entries()
+        entries = await self.bot.db.get_all_voice_channel_entries()
 
         # Check if channels still exist
         for channel_id, stack_ids, text_channel_id, message_id in entries:
@@ -84,7 +93,7 @@ class VCCog(commands.Cog):
                     await voice_channel.delete(
                         reason=Canned.AUTODELETE_VOICE_CHANNEL_REASON
                     )
-                except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+                except (discord.NotFound, discord.Forbidden):
                     pass
 
             # Try to delete the voice channel creation message
@@ -132,7 +141,7 @@ class VCCog(commands.Cog):
                 await before.channel.delete(
                     reason=Canned.AUTODELETE_VOICE_CHANNEL_REASON
                 )
-            except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+            except (discord.NotFound, discord.Forbidden):
                 pass
 
     async def _handle_channel_delete(self, channel: discord.abc.GuildChannel) -> None:
