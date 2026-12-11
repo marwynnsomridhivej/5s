@@ -190,7 +190,6 @@ class PollCog(commands.Cog):
     async def _handle_raw_poll_vote_remove(
         self, payload: discord.RawPollVoteActionEvent
     ) -> None:
-
         # Only handle events dispatched from within a guild
         if payload.guild_id is None:
             return
@@ -210,6 +209,11 @@ class PollCog(commands.Cog):
         # Get member associated with this event
         member = thread_channel.guild.get_member(payload.user_id)
         if member is None:
+            return
+
+        # Do not the member from the thread if they are a designated bot
+        # administrator or the guild owner
+        if await admin_check(self.bot, member):
             return
 
         # Try to remove the member from the thread
