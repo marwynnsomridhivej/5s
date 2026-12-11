@@ -11,7 +11,7 @@ from canned import Canned
 from monitor import MonitorEntry
 from ui.embed import create_vc_embed
 from ui.modal import CreateVCModal
-from util import EventHandlerType, OverwriteType
+from util import EventHandlerType, OverwriteType, ephemeral
 
 if TYPE_CHECKING:
     from bot import Bot
@@ -43,7 +43,9 @@ class VCCog(commands.Cog):
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
     ) -> None:
         if isinstance(error, app_commands.CheckFailure):
-            await interaction.response.send_message(Canned.APP_COMMAND_CHANNEL_TYPE_ERR)
+            await interaction.response.send_message(
+                Canned.APP_COMMAND_CHANNEL_TYPE_ERR, **ephemeral()
+            )
 
     async def _delete_associated_message(self, text_channel_id, message_id) -> None:
         # Get text channel the voice channel creation message was sent in,

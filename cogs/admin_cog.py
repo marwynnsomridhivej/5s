@@ -30,7 +30,9 @@ class AdminCog(commands.Cog):
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
     ) -> None:
         if isinstance(error, app_commands.CheckFailure):
-            await interaction.response.send_message(Canned.APP_COMMAND_CHANNEL_TYPE_ERR)
+            await interaction.response.send_message(
+                Canned.APP_COMMAND_CHANNEL_TYPE_ERR, **ephemeral()
+            )
 
     @app_commands.command(name="admin", description="Designate bot administrators")
     async def _admin_command(self, interaction: discord.Interaction):

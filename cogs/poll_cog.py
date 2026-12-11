@@ -42,7 +42,9 @@ class PollCog(commands.Cog):
         self, interaction: discord.Interaction, error: app_commands.AppCommandError
     ) -> None:
         if isinstance(error, app_commands.CheckFailure):
-            await interaction.response.send_message(Canned.APP_COMMAND_CHANNEL_TYPE_ERR)
+            await interaction.response.send_message(
+                Canned.APP_COMMAND_CHANNEL_TYPE_ERR, **ephemeral()
+            )
 
     async def _prune_db(self) -> None:
         # Wait until cache is populated
