@@ -43,6 +43,11 @@ class Canned(StrEnum):
         "Enough players signified availability, thread created to facilitate "
         + "scheduling and organisation"
     )
+    POLL_CMD_BOT_MEMBER_NONE = "Could not obtain bot member instance for the server"
+    POLL_CMD_POLL_PERM = (
+        "The bot does not have the required permission to create polls in this "
+        + "channel/server. Enable the permission to use this command"
+    )
 
     # VCCog (cogs/vc_cog.py)
     DEFAULT_CATEGORY_NAME = "5s"

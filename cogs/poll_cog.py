@@ -230,12 +230,27 @@ class PollCog(commands.Cog):
         # Typehint asserts
         assert isinstance(interaction.user, discord.Member)
         assert isinstance(interaction.channel, discord.TextChannel)
+        assert interaction.guild
+        assert self.bot.user
 
         # Check for admin perms
         is_admin = await admin_check(self.bot, interaction.user)
         if not is_admin:
             return await interaction.response.send_message(
                 Canned.NO_ADMIN_PERM, **ephemeral()
+            )
+
+        # Get bot member for the guild
+        bot_member = interaction.guild.get_member(self.bot.user.id)
+        if bot_member is None:
+            return await interaction.response.send_message(
+                Canned.POLL_CMD_BOT_MEMBER_NONE, **ephemeral()
+            )
+
+        # Get create poll permission for the current channel
+        if not interaction.channel.permissions_for(bot_member).send_polls:
+            return await interaction.response.send_message(
+                Canned.POLL_CMD_POLL_PERM, **ephemeral()
             )
 
         # Send configure poll modal
