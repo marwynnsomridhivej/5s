@@ -48,6 +48,7 @@ the current week
   voice channels
 - Ensure the bot has the required permissions to send polls during execution of
 the `/poll` command
+- Use the correct number of parameters when inserting an entry into polls table
 
 ### 1.0.1-beta
 
