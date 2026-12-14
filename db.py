@@ -179,7 +179,7 @@ class DatabaseManager:
             await db.execute(
                 """
                 INSERT INTO polls (message_id, channel_id, expires_at, thread_spawn_channel_id)
-                VALUES (?, ?, ?);
+                VALUES (?, ?, ?, ?);
                 """,
                 (
                     message_id,
