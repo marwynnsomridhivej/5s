@@ -46,6 +46,8 @@ the current week
   - Users will receive a warning when attempting to execute commands in
   non-traditional text channel messageable channels, such as the chat area of
   voice channels
+- Ensure the bot has the required permissions to send polls during execution of
+the `/poll` command
 
 ### 1.0.1-beta
 
